@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mart | Luxury Redefined</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://js.stripe.com/v3/"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo" data-page="home">
+            <i class="fas fa-gem"></i>
+            Mart
+        </a>
+        
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="#" data-page="home">Home</a></li>
+                <li><a href="#" data-page="products">Collections</a></li>
+                <li><a href="#" data-page="cart">Cart</a></li>
+                <li><a href="#" data-page="admin">Admin</a></li>
+            </ul>
+        </nav>
+        
+        <div class="nav-icons">
+            <a href="#" data-page="cart">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count">0</span>
+            </a>
+            <a href="#"><i class="fas fa-user"></i></a>
+        </div>
+    </header>
+
+<!-- Main Content -->
+<div class="container">
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>ELEVATE YOUR LUXURY EXPERIENCE</h1>
+                <p>Discover the epitome of elegance and sophistication with our exclusive collection of luxury items. Crafted with precision and passion, each piece tells a story of timeless beauty.</p>
+                <div class="hero-btns">
+                    <a href="#" class="btn" data-page="products">SHOP COLLECTION</a>
+                    <a href="#" class="btn btn-outline">LEARN MORE</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <h2>Featured Collection</h2>
+        </div>
+
+        <div class="products-grid">
+            <!-- Featured products will be inserted here by JavaScript -->
+        </div>
+    </div>
+
+        <!-- Products Page -->
+        <div id="products" class="page">
+            <div class="section-title">
+                <h2>Luxury Collection</h2>
+                <p>Exquisite pieces for the discerning connoisseur</p>
+            </div>
+
+            <div class="products-grid">
+                <!-- All products will be inserted here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Cart Page -->
+        <div id="cart" class="page">
+            <div class="section-title">
+                <h2>Your Luxury Selection</h2>
+                <p>Review and proceed with your exquisite choices</p>
+            </div>
+
+            <div class="cart-container">
+                <div class="cart-items">
+                    <!-- Cart items will be inserted here by JavaScript -->
+                </div>
+
+                <div class="cart-summary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span>FREE</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax</span>
+                        <span id="tax">$0.00</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total</span>
+                        <span id="total">$0.00</span>
+                    </div>
+                    <a href="#" class="btn" data-page="checkout">PROCEED TO CHECKOUT</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkout Page -->
+        <div id="checkout" class="page">
+            <div class="section-title">
+                <h2>Complete Your Purchase</h2>
+                <p>Final step to acquire your luxury items</p>
+            </div>
+
+            <div class="checkout-container">
+                <div class="checkout-form">
+                    <h3>Shipping Information</h3>
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Shipping Address</label>
+                        <input type="text" id="address" placeholder="Enter your shipping address">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" placeholder="Enter your city">
+                        </div>
+                        <div class="form-group">
+                            <label for="zip">ZIP Code</label>
+                            <input type="text" id="zip" placeholder="Enter ZIP code">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="country">Country</label>
+                            <select id="country">
+                                <option value="">Select Country</option>
+                                <option value="usa">United States</option>
+                                <option value="uk">United Kingdom</option>
+                                <option value="ca">Canada</option>
+                                <option value="au">Australia</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" placeholder="Enter your phone">
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 2rem;">Payment Details</h3>
+                    <div class="form-group">
+                        <label for="card-name">Name on Card</label>
+                        <input type="text" id="card-name" placeholder="Enter name as on card">
+                    </div>
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" placeholder="Enter card number">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="exp-date">Expiration Date</label>
+                            <input type="text" id="exp-date" placeholder="MM/YY">
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="CVV">
+                        </div>
+                    </div>
+                    
+                    <button id="pay-now" class="btn">PAY NOW</button>
+                </div>
+
+                <div class="checkout-summary">
+                    <h3>Order Summary</h3>
+                    <div class="cart-items">
+                        <!-- Checkout cart items will be inserted here by JavaScript -->
+                    </div>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="checkout-subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span>FREE</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax</span>
+                        <span id="checkout-tax">$0.00</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total</span>
+                        <span id="checkout-total">$0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thank You Page -->
+        <div id="thankyou" class="page">
+            <div class="thank-you">
+                <i class="fas fa-gift"></i>
+                <h2>Thank You For Your Order!</h2>
+                <p>Your exquisite selections are being prepared with the utmost care. We've sent a confirmation email with all the details of your purchase. Your luxury experience has just begun.</p>
+                
+                <div class="order-details">
+                    <h3>Order Information</h3>
+                    <div class="order-row">
+                        <span>Order Number:</span>
+                        <span>LX-2023-<span id="order-num">7854</span></span>
+                    </div>
+                    <div class="order-row">
+                        <span>Order Date:</span>
+                        <span id="order-date">June 25, 2023</span>
+                    </div>
+                    <div class="order-row">
+                        <span>Total Amount:</span>
+                        <span id="order-total">$0.00</span>
+                    </div>
+                    <div class="order-row">
+                        <span>Payment Method:</span>
+                        <span>Credit Card</span>
+                    </div>
+                    <div class="order-row">
+                        <span>Delivery Address:</span>
+                        <span id="delivery-address">123 Luxury Ave, Beverly Hills, CA 90210</span>
+                    </div>
+                </div>
+                
+                <div class="tracking-info">
+                    <h3>Delivery Tracking</h3>
+                    <p>Your order is currently being processed and will be shipped within 24 hours.</p>
+                    
+                    <div class="tracking-progress">
+                        <div class="tracking-step">
+                            <div class="step-icon"><i class="fas fa-shopping-cart"></i></div>
+                            <div class="step-label">Order Placed</div>
+                        </div>
+                        <div class="tracking-step">
+                            <div class="step-icon"><i class="fas fa-cog"></i></div>
+                            <div class="step-label">Processing</div>
+                        </div>
+                        <div class="tracking-step">
+                            <div class="step-icon"><i class="fas fa-shipping-fast"></i></div>
+                            <div class="step-label">Shipped</div>
+                        </div>
+                        <div class="tracking-step">
+                            <div class="step-icon"><i class="fas fa-home"></i></div>
+                            <div class="step-label">Delivered</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="#" class="btn" data-page="home">CONTINUE SHOPPING</a>
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="admin" class="page">
+            <div class="admin-container">
+                <div class="admin-header">
+                    <h2>Product Management</h2>
+                    <button class="btn" id="add-product-toggle">+ Add New Product</button>
+                </div>
+                
+                <div class="admin-content">
+                    <div class="add-product-form" id="add-product-form" style="display: none;">
+                        <h3>Add New Product</h3>
+                        <div class="form-group">
+                            <label for="product-name">Product Name</label>
+                            <input type="text" id="product-name" placeholder="Enter product name">
+                        </div>
+                        <div class="form-group">
+                            <label for="product-price">Price ($)</label>
+                            <input type="number" id="product-price" placeholder="Enter price">
+                        </div>
+                        <div class="form-group">
+                            <label for="product-image">Image URL</label>
+                            <input type="text" id="product-image" placeholder="Enter image URL">
+                        </div>
+                        <div class="form-group">
+                            <label for="product-description">Description</label>
+                            <textarea id="product-description" placeholder="Enter product description" rows="4"></textarea>
+                        </div>
+                        <button id="save-product" class="btn">SAVE PRODUCT</button>
+                    </div>
+                    
+                    <div class="product-list">
+                        <h3>Current Products</h3>
+                        <div id="admin-products">
+                            <!-- Admin product list will be inserted here by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>LUXORA</h3>
+                <p>Elevating luxury experiences with exquisite craftsmanship and timeless elegance since 2010.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Shop</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Jewelry</a></li>
+                    <li><a href="#">Watches</a></li>
+                    <li><a href="#">Accessories</a></li>
+                    <li><a href="#">Home Decor</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Service</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 888 Rodeo Drive, Beverly Hills</p>
+                <p><i class="fas fa-phone"></i> +1 (888) LUX-ORA</p>
+                <p><i class="fas fa-envelope"></i> contact@luxora.com</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 LUXORA. All rights reserved. Crafted with elegance and precision.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
